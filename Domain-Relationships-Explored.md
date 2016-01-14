@@ -24,10 +24,10 @@ https://grails.github.io/grails-doc/3.0.x/guide/GORM.html#manyToOneAndOneToOne �
 
 ### [[GORM : bidirectional many to one relationship]]
 
-여러 Order1 이 하나의 Payment1 으로 연결된다. Payment1 에서 hasOne 연결로 Order3 를 연결하고, Order1 의 속성으로 Payment1 개체를 하나 갖는다.
+여러 Order2 이 하나의 Payment2 으로 연결된다. Payment2 에서 hasOne 연결로 Order2 를 연결하고, Order2 의 속성으로 Payment2 개체를 하나 갖는다.
 
-    Order1 { belongsTo = [payment: Payment1] }
-    Payment1 { .. } // nothing about Order1
+    Order2 { belongsTo = [payment: Payment2] }
+    Payment2 { .. } // nothing about Order2
 
 https://grails.github.io/grails-doc/3.0.x/guide/GORM.html#manyToOneAndOneToOne 에서 언급한 Example B 에 해당한다.
 
@@ -35,7 +35,12 @@ DDL을 확인하면, Example A, Example B 의 DDL 이 동일하다. 다만, 도�
 
 ### GORM : bidirectional one to one relationship
 
-Payment1 은 하나의 Order1 을 갖는 1:1 관계이다. 이때, Payment1 이 부모 또는 상위 도메인이 된다.
+Payment3 은 하나의 Order3 을 갖는 1:1 관계이다. 이때, Payment3 이 부모 또는 상위 도메인이 된다.
+
+    Order3 { Payment3 payment }
+    Payment3 { hasOne = [order: Order3] }
+
+DDL의 특징을 보면, Payment3 에는 Order3 와 관련된 속성이 추가되지 않는다. 상위 도메인이 되는 Payment3 에는 하위 도메인 Order3 와 연결된 속성, 제약조건이 만들어지지 않는 것이다. 두 도메인의 연결관계는 모두 Order3 의 매핑 테이블에 생성된다.
 
 https://grails.github.io/grails-doc/3.0.x/guide/GORM.html#manyToOneAndOneToOne 에서 언급한 Example C 에 해당한다. 이때, GORM guide 에서는 unique 제약을 추가하는 것이 좋다고 권해주는데, 아래와 같은 실제 실험 결과를 보면, 두 가지 모두 DDL 은 동일하게 생성되고, Order 측에 payment_id 가 unique 하다는 제약 조건이 추가되어 있다.
 * [[GORM : bidirectional one to one relationship without unique]]
