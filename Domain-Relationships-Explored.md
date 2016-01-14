@@ -100,6 +100,10 @@ Payment5 은 하나의 Order5 을 갖는 1:1 관계이다. 이때, Payment5 이 
 
 Grails 2.4.4 에서 beforeValidate() 이벤트 내부에서 개체의 값을 수정하면, 이것이 이후 validation 에 제대로 반영되지 않는 경우가 있는 것으로 보인다.
 
+### [[GORM : unidirectional one to many relationship]]
+
+Payment5 가 여러 Order5 를 갖는 1:N 관계이다. 이때, Payment5 이 부모 또는 상위 도메인이 된다.
+
 ### [[Grails 2.4.x GORM Explored : One-to-one Case2]]
 
 
