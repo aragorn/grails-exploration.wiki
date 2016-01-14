@@ -21,10 +21,12 @@ https://grails.github.io/grails-doc/3.0.x/guide/GORM.html#manyToOneAndOneToOne �
 
 ### [[GORM : bidirectional many to one relationship]]
 
+### [[GORM : bidirectional one to one relationship without unique]]
+
 ----
 작성 중
 
-### [[GORM : bidirectional one to one relationship without unique]]
+### [[GORM : bidirectional one to one relationship with unique]]
 
 
 
