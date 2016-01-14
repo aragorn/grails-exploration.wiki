@@ -19,10 +19,13 @@ Grails 의 ORM 인 GORM 을 사용하면서 도메인 모델과 물리적인 DB 
 
 https://grails.github.io/grails-doc/3.0.x/guide/GORM.html#manyToOneAndOneToOne 에서 언급된 Example A 에 해당한다.
 
+### [[GORM : bidirectional many to one relationship]]
+
 ----
 작성 중
 
-### [[GORM : bidirectional many to one relationship]]
+### [[GORM : bidirectional one to one relationship without unique]]
+
 
 
 ### [[Grails 2.4.x GORM Explored : One-to-one Case2]]
