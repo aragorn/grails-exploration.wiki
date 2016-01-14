@@ -72,9 +72,6 @@ Payment5 은 하나의 Order5 을 갖는 1:1 관계이다. 이때, Payment5 이 
   Specify the other side of the relationship! (Use --stacktrace to see the full trace)
 ```
 
-----
-작성 중
-
 ### [[GORM : bidirectional one to one relationship with hasOne, belongsTo]]
 
 Payment5 은 하나의 Order5 을 갖는 1:1 관계이다. 이때, Payment5 이 부모 또는 상위 도메인이 된다. Order5 에 belongsTo 관계로 Payment5 를 연결하고, Payment5 에 hasOne 관계로 Order5 를 연결한다.
@@ -100,9 +97,12 @@ Payment5 은 하나의 Order5 을 갖는 1:1 관계이다. 이때, Payment5 이 
 
 Grails 2.4.4 에서 beforeValidate() 이벤트 내부에서 개체의 값을 수정하면, 이것이 이후 validation 에 제대로 반영되지 않는 경우가 있는 것으로 보인다. bidirectional 1:1 관계를 맺겠다면, guide에서 제시된 방식으로 구현하는 것이 적절해 보인다.
 
+----
+작성 중
+
 ### [[GORM : unidirectional one to many relationship]]
 
-Payment5 가 여러 Order5 를 갖는 1:N 관계이다. 이때, Payment5 이 부모 또는 상위 도메인이 된다.
+Payment11 가 여러 Order11 를 갖는 1:N 관계이다. 이때, Payment11 가 부모 또는 상위 도메인이 된다.
 
 ### [[Grails 2.4.x GORM Explored : One-to-one Case2]]
 
