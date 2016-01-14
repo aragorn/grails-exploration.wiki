@@ -50,6 +50,33 @@ https://grails.github.io/grails-doc/3.0.x/guide/GORM.html#manyToOneAndOneToOne �
 ----
 작성 중
 
+### GORM : unidirectional one to one relationship
+
+Payment5 은 하나의 Order5 을 갖는 1:1 관계이다. 이때, Payment5 이 부모 또는 상위 도메인이 된다. 그런데, 앞의 경우와는 달리, Order5 쪽에 Payment5 를 속성을 갖지 않는 경우를 가정한다.
+
+    Order5 { .. } // nothing about Payment5
+    Payment5 { hasOne = [order: Order5] }
+
+이 경우, transactionManager bean 을 생성하지 못하게 되는데, hasOne 속성이 있지만, bidirectional 이 아니라는 에러 메시지가 나타난다. 즉, 반대편인 Order5 쪽에 속성을 추가해야 한다는 것이다.
+
+```stacktrace
+  Error | Fatal error running tests: 
+  Error creating bean with name 'transactionManagerPostProcessor': Initialization of bean failed; 
+  nested exception is org.springframework.beans.factory.BeanCreationException: 
+  Error creating bean with name 'transactionManager': 
+  Cannot resolve reference to bean 'transactionManager_experimental' while setting constructor argument with key [5]; 
+  nested exception is org.springframework.beans.factory.BeanCreationException: 
+  Error creating bean with name 'transactionManager_experimental': 
+  Cannot resolve reference to bean 'sessionFactory_experimental' while setting bean property 'sessionFactory';
+  nested exception is org.springframework.beans.factory.BeanCreationException: 
+  Error creating bean with name 'sessionFactory_experimental': 
+  Invocation of init method failed; 
+  nested exception is org.hibernate.MappingException: 
+  hasOne property [Payment5.order] is not bidirectional. 
+  Specify the other side of the relationship! (Use --stacktrace to see the full trace)
+```
+
+
 ### [[GORM : bidirectional one to one relationship with unique]]
 
 
