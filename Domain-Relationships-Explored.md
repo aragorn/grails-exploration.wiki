@@ -77,7 +77,28 @@ Payment5 은 하나의 Order5 을 갖는 1:1 관계이다. 이때, Payment5 이 
 
 ### [[GORM : bidirectional one to one relationship with hasOne, belongsTo]]
 
+Payment5 은 하나의 Order5 을 갖는 1:1 관계이다. 이때, Payment5 이 부모 또는 상위 도메인이 된다. Order5 에 belongsTo 관계로 Payment5 를 연결하고, Payment5 에 hasOne 관계로 Order5 를 연결한다.
 
+    Order5 { belongsTo = [payment: Payment5] }
+    Payment5 { hasOne = [order: Order5] }
+
+정상적으로 작동할 것 같은데, 아래의 테스트 코드가 작동하지 않는다. p5.save() 과정에서 p5.order 의 createdAt, createdBy 등이 null 이라는 에러 메시지가 발생한다.
+
+    Payment5 p5 = new Payment5(note: 'fifth')
+    Order5 o5 = new Order5(status: 200)
+    p5.order = o5 // To avoid error, 'rejected value [null]'
+    p5.save()
+
+테스트 코드를 아래와 같이 실행하면, 정상적으로 작동하는 것으로 보인다.
+
+    Payment5 p5 = new Payment5(note: 'fifth')
+    Order5 o5 = new Order5(status: 200)
+    o5.beforeValidate.call()
+
+    p5.order = o5 // To avoid error, 'rejected value [null]'
+    p5.save()
+
+Grails 2.4.4 에서 beforeValidate() 이벤트 내부에서 개체의 값을 수정하면, 이것이 이후 validation 에 제대로 반영되지 않는 경우가 있는 것으로 보인다.
 
 ### [[Grails 2.4.x GORM Explored : One-to-one Case2]]
 
