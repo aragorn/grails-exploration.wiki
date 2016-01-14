@@ -16,6 +16,7 @@ Grails 의 ORM 인 GORM 을 사용하면서 도메인 모델과 물리적인 DB 
 ### [[GORM : unidirectional many to one relationship]]
 
 여러 Order1 이 하나의 Payment1 으로 연결된다. hasOne, hasMany, belongsTo 연결을 갖지 않고, Order1 의 속성으로 Payment1 개체를 하나 갖는다.
+
     Order1 { Payment1 payment }
     Payment1 { .. } // nothing about Order1
 
@@ -24,6 +25,7 @@ https://grails.github.io/grails-doc/3.0.x/guide/GORM.html#manyToOneAndOneToOne �
 ### [[GORM : bidirectional many to one relationship]]
 
 여러 Order1 이 하나의 Payment1 으로 연결된다. Payment1 에서 hasOne 연결로 Order3 를 연결하고, Order1 의 속성으로 Payment1 개체를 하나 갖는다.
+
     Order1 { belongsTo = [payment: Payment1] }
     Payment1 { .. } // nothing about Order1
 
