@@ -16,12 +16,29 @@ Grails 의 ORM 인 GORM 을 사용하면서 도메인 모델과 물리적인 DB 
 ### [[GORM : unidirectional many to one relationship]]
 
 여러 Order1 이 하나의 Payment1 으로 연결된다. hasOne, hasMany, belongsTo 연결을 갖지 않고, Order1 의 속성으로 Payment1 개체를 하나 갖는다.
+    Order1 { Payment1 payment }
+    Payment1 { .. } // nothing about Order1
 
 https://grails.github.io/grails-doc/3.0.x/guide/GORM.html#manyToOneAndOneToOne 에서 언급된 Example A 에 해당한다.
 
 ### [[GORM : bidirectional many to one relationship]]
 
-### [[GORM : bidirectional one to one relationship without unique]]
+여러 Order1 이 하나의 Payment1 으로 연결된다. Payment1 에서 hasOne 연결로 Order3 를 연결하고, Order1 의 속성으로 Payment1 개체를 하나 갖는다.
+    Order1 { belongsTo = [payment: Payment1] }
+    Payment1 { .. } // nothing about Order1
+
+https://grails.github.io/grails-doc/3.0.x/guide/GORM.html#manyToOneAndOneToOne 에서 언급한 Example B 에 해당한다.
+
+DDL을 확인하면, Example A, Example B 의 DDL 이 동일하다. 다만, 도메인 사이의 의존관계가 다르다. Unidirectional 관계에서는 ```o1.payment = p1``` 이라는 연결 전에, ```p1.save()``` 가 호출되어야 하고, ```o1.save()``` 는 이후 별도로 호출해야 한다. Bidirectional 에서는 ```o2.payment = p2``` 이후 ```p2.save()``` 한번의 호출로 Order2 개체까지 모두 save 상태로 바뀐다.
+
+### GORM : bidirectional one to one relationship
+
+Payment1 은 하나의 Order1 을 갖는 1:1 관계이다. 이때, Payment1 이 부모 또는 상위 도메인이 된다.
+
+https://grails.github.io/grails-doc/3.0.x/guide/GORM.html#manyToOneAndOneToOne 에서 언급한 Example C 에 해당한다. 이때, GORM guide 에서는 unique 제약을 추가하는 것이 좋다고 권해주는데, 아래와 같은 실제 실험 결과를 보면, 두 가지 모두 DDL 은 동일하게 생성되고, Order 측에 payment_id 가 unique 하다는 제약 조건이 추가되어 있다.
+* [[GORM : bidirectional one to one relationship without unique]]
+* [[GORM : bidirectional one to one relationship with unique]]
+
 
 ----
 작성 중
