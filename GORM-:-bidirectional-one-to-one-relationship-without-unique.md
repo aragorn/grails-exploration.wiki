@@ -43,7 +43,7 @@ TwoDomainsIntegrationSpec.groovy
 		Payment3 p3 = new Payment3(note: 'third')
 
 		Order3 o3 = new Order3(status: 100)
-		o3.payment = p3
+		//o3.payment = p3 // This can be omitted.
 
 		p3.order = o3 // To avoid error, 'rejected value [null]'
 		p3.save()
