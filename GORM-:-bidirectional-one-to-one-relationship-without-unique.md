@@ -78,6 +78,9 @@ Generated DDL
     ) ENGINE=InnoDB
 
     alter table order3 
+        add constraint UK_d5gs803xocdfbpvhqvm8rrexi  unique (payment_id)
+
+    alter table order3 
         add constraint FK_d5gs803xocdfbpvhqvm8rrexi 
         foreign key (payment_id) 
         references payment3 (id)
