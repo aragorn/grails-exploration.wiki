@@ -38,7 +38,29 @@ class Order5 extends BaseEntity {
 }
 ```
 
-TwoDomainsIntegrationSpec.groovy
+TwoDomainsIntegrationSpec.groovy - 정상 실행하는 코드
+```groovy
+	void "bidirectional one to one with hasOne and belongsTo"() {
+		when:
+
+		Payment5 p5 = new Payment5(note: 'fifth')
+
+		Order5 o5 = new Order5(status: 200)
+		//o5.payment = p5 // This can be omitted.
+		o5.beforeValidate.call()
+
+		p5.order = o5 // To avoid error, 'rejected value [null]'
+		p5.save()
+
+		then:
+		Payment5 loaded = Payment5.findByNote('fifth')
+		loaded != null
+	}
+```
+
+
+
+TwoDomainsIntegrationSpec.groovy - 에러 발생하는 코드
 ```groovy
 	void "bidirectional one to one with hasOne and belongsTo"() {
 		when:
