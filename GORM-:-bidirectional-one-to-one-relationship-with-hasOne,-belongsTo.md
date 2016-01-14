@@ -91,6 +91,8 @@ Generated DDL
 
 테스트 코드 실행 과정의 에러 메시지
 ```
+--Output from bidirectional one to one with hasOne and belongsTo--
+2016-01-14 18:30:10,710 [main] DEBUG experimental.BaseEntity  - beforeValidate is triggered.
 Failure:  |
 bidirectional one to one with hasOne and belongsTo(com.kakao.buy.experimental.TwoDomains1IntegrationSpec)
  |
