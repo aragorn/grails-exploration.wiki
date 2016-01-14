@@ -26,3 +26,20 @@ https://grails.github.io/grails-doc/3.0.x/guide/GORM.html#manyToOneAndOneToOne ì
 
 
 ### [[Grails 2.4.x GORM Explored : One-to-one Case2]]
+
+
+Payment2.groovy
+```groovy
+```
+
+Order2.groovy
+```groovy
+```
+
+TwoDomainsIntegrationSpec.groovy
+```groovy
+```
+
+Generated DDL
+```SQL
+```
