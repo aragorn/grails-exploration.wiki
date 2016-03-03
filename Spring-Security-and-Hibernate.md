@@ -16,7 +16,7 @@ spring security plugin 을 이용해 AuthenticationUserDetailsService 의 구현
 
   이 경우, 컴파일된 class 를 확인하여 보면, grails 에서 제공하는 transaction 처리와 관련된 template 코드가 적용되면서, hibernate session 을 열 수 있는 상태가 되는 것으로 추측된다.
 
-  Grails 2.4 의 경우, grails service class 는 
+  Grails 2.4 의 경우, grails service class 는 `작성 중`...
 
 2. OSIV 필터가 Security 필터보다 앞에 실행되게 설정하여, hibernate session 을 열어놓는다.
 
