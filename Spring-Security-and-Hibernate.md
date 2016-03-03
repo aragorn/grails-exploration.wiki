@@ -1,0 +1,98 @@
+* http://forum.spring.io/forum/spring-projects/security/97144-spring-security-hibernate-error-please-help
+  * https://docs.spring.io/spring/docs/3.0.5.RELEASE/javadoc-api/org/springframework/orm/hibernate3/support/OpenSessionInViewFilter.html
+* http://forum.spring.io/forum/spring-projects/data/64496-hibernate-problem-with-spring-security-userdetailsservice
+
+## 문제 현상
+
+spring security plugin 을 이용해 AuthenticationUserDetailsService 의 구현체를 만들고, 이것을 이용해 인증 처리를 구현한다. 구매하기의 경우, CommercePreAuthenticatedUserDetailsService 라는 구현체 클래스를 만들었다.
+
+이 구현체 클래스에서는 유저의 id 값을 파라미터로 넘겨받아, 유저의 상세 정보를 데이터저장소에서 가져오고, 이를 이용해 유저를 가리키는 개체를 생성한다. 
+
+```groovy
+package com.kakao.buy.front.auth
+
+import com.kakao.buy.checkout.account.user.AccountUser
+import com.kakao.buy.checkout.account.user.CommerceUser
+import com.kakao.buy.checkout.account.user.CommerceUserType
+import com.kakao.buy.checkout.account.user.TalkUser
+import com.kakao.buy.checkout.login.BuyerUser
+import com.kakao.buy.checkout.login.RecentTermsConditions
+import com.kakao.buy.front.user.UserService
+import grails.util.Environment
+import org.slf4j.LoggerFactory
+import org.springframework.security.core.Authentication
+import org.springframework.security.core.userdetails.AuthenticationUserDetailsService
+import org.springframework.security.core.userdetails.UserDetails
+import org.springframework.security.core.userdetails.UsernameNotFoundException
+import org.springframework.security.web.authentication.preauth.PreAuthenticatedAuthenticationToken
+
+/**
+ * 1. talk server에 talkUser정보 조회
+ * 2. talkUser가 아니면 anonymous
+ * 3. talkUser가 accountId가 없으면 talkUser
+ * 4. talkUser가 accountId가 있으면 Account조회
+ * 5. AccounUser이면 commerceUser 여부 체크
+ */
+public class CommercePreAuthenticatedUserDetailsService implements AuthenticationUserDetailsService<Authentication> {
+	private static final logger = LoggerFactory.getLogger(CommercePreAuthenticatedUserDetailsService)
+
+	UserService userService
+	UserAuthService userAuthService
+
+	@Override
+	public UserDetails loadUserDetails(Authentication authentication) throws UsernameNotFoundException {
+		PreAuthenticatedAuthenticationToken token = (PreAuthenticatedAuthenticationToken) authentication
+
+		// mock 유저인 경우
+		def mockUser = token.principal
+		if (mockUser instanceof CommerceUser && mockUser.isMockInfo
+				&& Environment.PRODUCTION != Environment.current) {
+			return mockUser
+		}
+
+		PreAuthenticationInfo preAuthenticationInfo = token.principal as PreAuthenticationInfo
+		return loadCommerceUser(preAuthenticationInfo)
+	}
+
+	/**
+	 * 1. 톡유저조회: 존재여부 체크하여 role 결정
+	 * 2. 계정조회: 실명인증, 가입가능연령 체크하여 role 결정
+	 * 3. 구매하기유저조회: 약관동의 체크하여 role 결정
+	 * @param preAuthenticationInfo
+	 * @return
+	 */
+	CommerceUser loadCommerceUser(PreAuthenticationInfo preAuthenticationInfo) {
+		TalkUser talkUser = userAuthService.getTalkUser(preAuthenticationInfo.userAuthType, preAuthenticationInfo.userToken)
+		AccountUser accountUser = userAuthService.getAccountUser(talkUser?.accountId)
+		BuyerUser buyerUser = userService.getBuyerUser(talkUser?.accountId)
+		RecentTermsConditions recentTermsConditions = userService.getRecentTermsConditions()
+
+		CommerceUser commerceUser = createCommerceUser(preAuthenticationInfo)
+		commerceUser.setUserInfo(talkUser, accountUser, buyerUser, recentTermsConditions)
+		if (commerceUser.hasRole(CommerceUserType.BUYER)) {
+			userService.updateIfUserInfoChanged(commerceUser)
+		}
+		return commerceUser
+	}
+
+	static CommerceUser createCommerceUser(PreAuthenticationInfo preAuthenticationInfo) {
+		CommerceUser commerceUser = new CommerceUser(
+				userToken: preAuthenticationInfo.userToken,
+				userAuthType: preAuthenticationInfo.userAuthType,
+		)
+		return commerceUser
+	}
+}
+```
+
+```UserService.groovy
+
+	@Transactional(readOnly = true)
+	def getBuyerUser(Long accountId) {
+		if (!accountId) {
+			return null
+		}
+		return BuyerUser.findByAccountId(accountId)
+	}
+```
+
