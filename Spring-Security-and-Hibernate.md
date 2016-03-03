@@ -14,6 +14,7 @@ spring security plugin 을 이용해 AuthenticationUserDetailsService 의 구현
 1. 
 
 
+### org.hibernate.HibernateException: No Session found for current thread
 
 > org.springframework.dao.DataAccessResourceFailureException: Could not obtain current Hibernate Session; nested exception is org.hibernate.HibernateException: No Session found for current thread
 > at org.codehaus.groovy.grails.orm.hibernate.GrailsHibernateTemplate.getSession(GrailsHibernateTemplate.java:210)
@@ -37,6 +38,7 @@ spring security plugin 을 이용해 AuthenticationUserDetailsService 의 구현
 >         at com.kakao.buy.front.auth.CommercePreAuthenticatedUserDetailsService.loadCommerceUser(CommercePreAuthenticatedUserDetailsService.groovy:56)
 
 
+### AuthenticationUserDetailsService 구현체
 
 ```groovy
 package com.kakao.buy.front.auth
@@ -114,6 +116,8 @@ public class CommercePreAuthenticatedUserDetailsService implements Authenticatio
 	}
 }
 ```
+
+### 도메인 개체를 가져오는 Service 클래스
 
 UserService.groovy
 ```groovy
