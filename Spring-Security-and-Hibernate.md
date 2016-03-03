@@ -9,7 +9,7 @@ spring security plugin 을 이용해 AuthenticationUserDetailsService 의 구현
 이 구현체 클래스에서는 유저의 id 값을 파라미터로 넘겨받아, 유저의 상세 정보를 데이터저장소에서 가져오고, 이를 이용해 유저를 가리키는 개체를 생성한다. 유저의 상세 정보를 가져올 때, 관련 서비스 클래스에서 유저정보를 관리하는 도메인 개체를 가져온다. 이때, `@Transactional` 애노테이션을 적용하지 않으면, 다음과 같은 Exception 과 함께 에러가 발생한다.
 
 > org.springframework.dao.DataAccessResourceFailureException: Could not obtain current Hibernate Session; nested exception is org.hibernate.HibernateException: No Session found for current thread
->         at org.codehaus.groovy.grails.orm.hibernate.GrailsHibernateTemplate.getSession(GrailsHibernateTemplate.java:210)
+> at org.codehaus.groovy.grails.orm.hibernate.GrailsHibernateTemplate.getSession(GrailsHibernateTemplate.java:210)
 >         at org.codehaus.groovy.grails.orm.hibernate.GrailsHibernateTemplate.doExecute(GrailsHibernateTemplate.java:166)
 >         at org.codehaus.groovy.grails.orm.hibernate.GrailsHibernateTemplate.execute(GrailsHibernateTemplate.java:123)
 >         at org.codehaus.groovy.grails.orm.hibernate.metaclass.AbstractFindByPersistentMethod.doInvokeInternalWithExpressions(AbstractFindByPersistentMethod.java:62)
