@@ -6,7 +6,30 @@
 
 spring security plugin 을 이용해 AuthenticationUserDetailsService 의 구현체를 만들고, 이것을 이용해 인증 처리를 구현한다. 구매하기의 경우, CommercePreAuthenticatedUserDetailsService 라는 구현체 클래스를 만들었다.
 
-이 구현체 클래스에서는 유저의 id 값을 파라미터로 넘겨받아, 유저의 상세 정보를 데이터저장소에서 가져오고, 이를 이용해 유저를 가리키는 개체를 생성한다. 
+이 구현체 클래스에서는 유저의 id 값을 파라미터로 넘겨받아, 유저의 상세 정보를 데이터저장소에서 가져오고, 이를 이용해 유저를 가리키는 개체를 생성한다. 유저의 상세 정보를 가져올 때, 관련 서비스 클래스에서 유저정보를 관리하는 도메인 개체를 가져온다. 이때, `@Transactional` 애노테이션을 적용하지 않으면, 다음과 같은 Exception 과 함께 에러가 발생한다.
+
+> org.springframework.dao.DataAccessResourceFailureException: Could not obtain current Hibernate Session; nested exception is org.hibernate.HibernateException: No Session found for current thread
+>         at org.codehaus.groovy.grails.orm.hibernate.GrailsHibernateTemplate.getSession(GrailsHibernateTemplate.java:210)
+>         at org.codehaus.groovy.grails.orm.hibernate.GrailsHibernateTemplate.doExecute(GrailsHibernateTemplate.java:166)
+>         at org.codehaus.groovy.grails.orm.hibernate.GrailsHibernateTemplate.execute(GrailsHibernateTemplate.java:123)
+>         at org.codehaus.groovy.grails.orm.hibernate.metaclass.AbstractFindByPersistentMethod.doInvokeInternalWithExpressions(AbstractFindByPersistentMethod.java:62)
+>         at org.codehaus.groovy.grails.orm.hibernate.metaclass.AbstractClausedStaticPersistentMethod.doInvokeInternal(AbstractClausedStaticPersistentMethod.java:544)
+>         at org.codehaus.groovy.grails.orm.hibernate.metaclass.AbstractClausedStaticPersistentMethod.doInvokeInternal(AbstractClausedStaticPersistentMethod.java:418)
+>         at org.codehaus.groovy.grails.orm.hibernate.metaclass.AbstractStaticPersistentMethod.invoke(AbstractStaticPersistentMethod.java:79)
+>         at org.codehaus.groovy.grails.orm.hibernate.metaclass.AbstractStaticPersistentMethod.invoke(AbstractStaticPersistentMethod.java:72)
+>         at org.codehaus.groovy.grails.commons.metaclass.StaticMethodInvocation$invoke$0.call(Unknown Source)
+>         at org.grails.datastore.gorm.GormStaticApi$_methodMissing_closure2.doCall(GormStaticApi.groovy:102)
+>         at org.grails.datastore.gorm.GormStaticApi$_methodMissing_closure2.call(GormStaticApi.groovy)
+>         at org.codehaus.groovy.runtime.metaclass.ClosureStaticMetaMethod.invoke(ClosureStaticMetaMethod.java:59)
+>         at groovy.lang.MetaMethod.doMethodInvoke(MetaMethod.java:324)
+>         at org.codehaus.groovy.runtime.callsite.StaticMetaMethodSite.invoke(StaticMetaMethodSite.java:43)
+>         at org.codehaus.groovy.runtime.callsite.StaticMetaMethodSite.call(StaticMetaMethodSite.java:88)
+>         at org.codehaus.groovy.runtime.callsite.AbstractCallSite.call(AbstractCallSite.java:116)
+>         at com.kakao.buy.front.user.UserService.getBuyerUser(UserService.groovy:41)
+>         at com.kakao.buy.front.user.UserService$getBuyerUser.call(Unknown Source)
+>         at com.kakao.buy.front.auth.CommercePreAuthenticatedUserDetailsService.loadCommerceUser(CommercePreAuthenticatedUserDetailsService.groovy:56)
+
+
 
 ```groovy
 package com.kakao.buy.front.auth
@@ -85,8 +108,9 @@ public class CommercePreAuthenticatedUserDetailsService implements Authenticatio
 }
 ```
 
-```UserService.groovy
-
+UserService.groovy
+```groovy
+...
 	@Transactional(readOnly = true)
 	def getBuyerUser(Long accountId) {
 		if (!accountId) {
@@ -94,5 +118,5 @@ public class CommercePreAuthenticatedUserDetailsService implements Authenticatio
 		}
 		return BuyerUser.findByAccountId(accountId)
 	}
+...
 ```
-
