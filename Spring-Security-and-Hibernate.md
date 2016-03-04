@@ -16,9 +16,14 @@ spring security plugin 을 이용해 AuthenticationUserDetailsService 의 구현
 
   이 경우, 컴파일된 class 를 확인하여 보면, grails 에서 제공하는 transaction 처리와 관련된 template 코드가 적용되면서, hibernate session 을 열 수 있는 상태가 되는 것으로 추측된다.
 
-  Grails 2.4 의 경우, grails service class 는 `작성 중`...
-
 2. OSIV 필터가 Security 필터보다 앞에 실행되게 설정하여, hibernate session 을 열어놓는다.
+
+  일반적인 Spring Framework 기반인 경우, 이 방법을 쓰면 되는데, Grails 에서 어떻게 설정하는지는 확인해보지 못하였다.
+
+## 원인
+
+* Grails 는 controller 가 실행될 때, hibernate session 을 SessionFactory 에서 생성하여 열여준다. 그런데, spring security filter 가 실행되는 단계는 아직 controller 가 실행되기 전의 단계이며, Domain 개체에서 연결할 수 있는 hibernate session 이 없다.
+* `@grails.transaction.Transactional` 애노테이션을 적용하는 경우, 트랜잭션 템플릿 코드가 삽입되면서, TransactionManager 를 통해 hibernate session 을 가져오거나 새로 생성하는 것으로 보인다. `compiled class 를 좀 더 상세히 살펴볼 필요가 있다. 대충 훑어본 것으로 짐작한 것이다.`
 
 
 ### org.hibernate.HibernateException: No Session found for current thread
