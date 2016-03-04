@@ -1,6 +1,7 @@
 * http://forum.spring.io/forum/spring-projects/security/97144-spring-security-hibernate-error-please-help
   * https://docs.spring.io/spring/docs/3.0.5.RELEASE/javadoc-api/org/springframework/orm/hibernate3/support/OpenSessionInViewFilter.html
 * http://forum.spring.io/forum/spring-projects/data/64496-hibernate-problem-with-spring-security-userdetailsservice
+* http://www.mkyong.com/spring-security/spring-security-hibernate-annotation-example/
 
 ## 문제 현상
 
