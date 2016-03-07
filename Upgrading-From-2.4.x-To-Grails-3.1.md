@@ -8,8 +8,10 @@
 
 * 비어 있는 plugin, app 모듈을 추가한다.
 * Gradle 기반의 Grails 3.1 빌드에 맞추어 settings.gradle 을 추가한다.
+  * IntelliJ 에서 프로젝트를 import 할 때, settings.gradle 을 가리키는 것으로 Grails 3 프로젝트를 구성할 수 있다.
 * 기존 모듈의 소스코드를 새 모듈의 적절한 위치에 복사하는 bash script 를 작성한다.
 * 새 모듈이 정상적으로 작동하도록 config 를 구성한다.
+  * IntelliJ 의 Gradle 탭에서 Tasks - application - bootRun 을 실행하며, 문제를 해결한다.
 
 ## 새 모듈 추가
 
@@ -28,3 +30,13 @@ include 'front3',
 ## common3 - upgrade script
 
 * [[https://github.com/aragorn/grails-exploration/blob/master/upgrade/common3]]
+
+## common3 - config
+
+* 
+
+## 문제해결
+
+### 외부 오픈소스 plugin 구성
+
+* spring-security
