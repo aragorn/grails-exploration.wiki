@@ -30,6 +30,59 @@ include 'front3',
 ## common3 - upgrade script
 
 * [[https://github.com/aragorn/grails-exploration/blob/master/upgrade/common3]]
+```
+#!/bin/bash
+
+set -o nounset
+set -o errexit
+set -o pipefail # trace ERR through pipes
+set -o errtrace # trace ERR through 'time command' and other functions
+
+#set -x
+
+BASEDIR=$(dirname ${BASH_SOURCE})
+[ "$BASEDIR" == "." ] || cd $BASEDIR
+
+function copy_files() 
+{
+    local FROM="$1"
+    local TO="$2"
+
+    echo "# Copying files in $FROM to $TO ..."
+
+    while read -r FILENAME
+    do
+        BASENAME=$(basename $FILENAME)
+        DIRNAME=$(dirname $FILENAME)
+        PACKAGE=${DIRNAME#$FROM}
+        PACKAGE=${PACKAGE#/}
+
+        [ -d "${TO}/${PACKAGE}" ] || install -d "${TO}/${PACKAGE}"
+        if cmp --silent "${FILENAME}" "${TO}/${PACKAGE}/${BASENAME}"
+        then
+            : # Files are identical. Do nothing.
+        else
+            echo "install -p \"${FILENAME}\" \"${TO}/${PACKAGE}\""
+            install -p -C "${FILENAME}" "${TO}/${PACKAGE}"
+        fi
+    done < <( find $FROM -name *.groovy )
+}
+
+cd ..
+#copy_files 'common/grails-app/assets' 'common3/grails-app/assets'
+#copy_files 'common/grails-app/conf' 'common3/grails-app/conf'
+copy_files 'common/grails-app/controllers' 'common3/grails-app/controllers'
+copy_files 'common/grails-app/domain' 'common3/grails-app/domain'
+#copy_files 'common/grails-app/i18n' 'common3/grails-app/i18n'
+copy_files 'common/grails-app/services' 'common3/grails-app/services'
+copy_files 'common/grails-app/taglib' 'common3/grails-app/taglib'
+copy_files 'common/grails-app/utils' 'common3/grails-app/utils'
+copy_files 'common/grails-app/views' 'common3/grails-app/views'
+copy_files 'common/src/groovy' 'common3/src/main/groovy'
+copy_files 'common/test/integration' 'common3/src/integration-test/groovy'
+
+# vim: set ts=4 noexpandtab :
+```
 
 ## common3 - config
 
@@ -56,3 +109,11 @@ dependencies {
    ...
 ```
 
+----
+```
+startup failed:
+/Users/aragorn/src/KakaoBuy/buy/common3/src/main/groovy/com/kakao/buy/checkout/account/user/CommerceUser.groovy: 3: unable to resolve class com.kakao.buy.checkout.login.BuyerUser
+ @ line 3, column 1.
+   import com.kakao.buy.checkout.login.BuyerUser
+   ^
+```
