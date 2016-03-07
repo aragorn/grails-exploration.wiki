@@ -109,11 +109,4 @@ dependencies {
    ...
 ```
 
-----
-```
-startup failed:
-/Users/aragorn/src/KakaoBuy/buy/common3/src/main/groovy/com/kakao/buy/checkout/account/user/CommerceUser.groovy: 3: unable to resolve class com.kakao.buy.checkout.login.BuyerUser
- @ line 3, column 1.
-   import com.kakao.buy.checkout.login.BuyerUser
-   ^
-```
+
