@@ -17,6 +17,7 @@
 ## 새 모듈 추가
 
 * `grails create-plugin common3`
+  * `~/java/grails-3.1.1/bin/grails create-plugin common3 --profile=web-plugin` 로 실제로 실행
 * `grails create-app front3`
 
 ## settings.gradle 추가
