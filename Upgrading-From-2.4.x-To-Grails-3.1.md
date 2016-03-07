@@ -39,7 +39,7 @@ include 'front3',
 
 ### 외부 오픈소스 plugin 구성
 
-* spring-security
+* spring-security  
   ```
 startup failed:
 /Users/aragorn/src/KakaoBuy/buy/common3/src/main/groovy/com/kakao/buy/auth/CustomTimeoutSessionListener.groovy: 5: unable to resolve class org.springframework.security.core.context.SecurityContextHolder
