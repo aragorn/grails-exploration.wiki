@@ -10,6 +10,7 @@
 * Gradle 기반의 Grails 3.1 빌드에 맞추어 settings.gradle 을 추가한다.
   * IntelliJ 에서 프로젝트를 import 할 때, settings.gradle 을 가리키는 것으로 Grails 3 프로젝트를 구성할 수 있다.
 * 기존 모듈의 소스코드를 새 모듈의 적절한 위치에 복사하는 bash script 를 작성한다.
+  * 기존 소스코드에서 grails package import 를 일괄 수정한다.
 * 새 모듈이 정상적으로 작동하도록 config 를 구성한다.
   * IntelliJ 의 Gradle 탭에서 Tasks - application - bootRun 을 실행하며, 문제를 해결한다.
 
@@ -62,8 +63,26 @@ function copy_files()
         then
             : # Files are identical. Do nothing.
         else
-            echo "install -p \"${FILENAME}\" \"${TO}/${PACKAGE}\""
-            install -p -C "${FILENAME}" "${TO}/${PACKAGE}"
+            if diff --ignore-space-change "${FILENAME}" "${TO}/${PACKAGE}/${BASENAME}"
+            then
+                : # Files are effectively identical. Do nothing.
+            else
+                echo "install -p \"${FILENAME}\" \"${TO}/${PACKAGE}\""
+                install -p -C "${FILENAME}" "${TO}/${PACKAGE}"
+            fi
+        fi
+
+        # http://grails.github.io/grails-doc/3.1.x/guide/upgrading.html#upgradingApps
+        # Step 4 - Modify Package Imports
+        sed -i '' -f 'upgrade/grails_package.sed' "${TO}/${PACKAGE}/${BASENAME}"
+
+        if cmp --silent "${FILENAME}" "${TO}/${PACKAGE}/${BASENAME}"
+        then
+            # sed 가 모든 파일의 수정시각을 갱신한다. 원본 파일의 시각으로 다시 되돌린다.
+            touch -f -m -a -r "${FILENAME}" "${TO}/${PACKAGE}/${BASENAME}"
+        else
+            # --ignore-space-change suppresses 'No newline at end of file'.
+            diff --ignore-space-change "${FILENAME}" "${TO}/${PACKAGE}/${BASENAME}" || :
         fi
     done < <( find $FROM -name *.groovy )
 }
@@ -81,7 +100,17 @@ copy_files 'common/grails-app/views' 'common3/grails-app/views'
 copy_files 'common/src/groovy' 'common3/src/main/groovy'
 copy_files 'common/test/integration' 'common3/src/integration-test/groovy'
 
+
 # vim: set ts=4 noexpandtab :
+```
+
+## common3 - modify package imports
+
+`sed -i '' -f 'upgrade/grails_package.sed' "${TO}/${PACKAGE}/${BASENAME}"`
+[[https://github.com/aragorn/grails-exploration/blob/master/upgrade/grails_package.sed]]
+```
+s/import org\.codehaus\.groovy\.grails\.commons\./import grails.core./1
+s/import org\.codehaus\.groovy\.grails\./import grails./1
 ```
 
 ## common3 - config
