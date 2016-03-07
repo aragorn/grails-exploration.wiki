@@ -1,4 +1,30 @@
+## 참고자료
 * http://grails.github.io/grails-doc/3.1.x/
 * http://grails.github.io/grails-doc/3.1.x/guide/upgrading.html
+
+## 개요
+
+기존 Grails 2.4.x 프로젝트에서 Grails 3.1 버전으로 업그레이드하기 위해 크게 다음과 같은 방식으로 진행한다.
+
+* 비어 있는 plugin, app 모듈을 추가한다.
+* Gradle 기반의 Grails 3.1 빌드에 맞추어 settings.gradle 을 추가한다.
+* 기존 모듈의 소스코드를 새 모듈의 적절한 위치에 복사하는 bash script 를 작성한다.
+* 새 모듈이 정상적으로 작동하도록 config 를 구성한다.
+
+## 새 모듈 추가
+
+* `grails create-plugin common3`
+* `grails create-app front3`
+
+## settings.gradle 추가
+
+* settings.gradle
+```gradle
+/* grails3 로 전환된 grails-app, grails-plugin 을 include 한다. */
+include 'front3',
+        'common3'
+```
+
+## common3 - upgrade script
 
 * 
