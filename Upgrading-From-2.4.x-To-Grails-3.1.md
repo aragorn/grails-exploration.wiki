@@ -82,11 +82,25 @@ dependencies {
    ...
 ```
 
-----
+### grails package import 경로 변경
+
 ```
 startup failed:
 /Users/aragorn/src/KakaoBuy/buy/common3/grails-app/controllers/com/kakao/buy/BuyRestfulController.groovy: 6: unable to resolve class org.codehaus.groovy.grails.web.servlet.HttpHeaders
  @ line 6, column 1.
    import org.codehaus.groovy.grails.web.servlet.HttpHeaders
+   ^
+```
+
+`class org.codehaus.groovy.grails.web.servlet.HttpHeaders` -> `grails.web.http.HttpHeaders`
+
+
+### grails.plugins.rest.client.ErrorResponse
+
+```
+startup failed:
+/Users/aragorn/src/KakaoBuy/buy/common3/grails-app/domain/com/kakao/buy/checkout/b2b/B2bVoucherOrders.groovy: 7: unable to resolve class grails.plugins.rest.client.ErrorResponse
+ @ line 7, column 1.
+   import grails.plugins.rest.client.ErrorResponse
    ^
 ```
