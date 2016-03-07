@@ -27,4 +27,4 @@ include 'front3',
 
 ## common3 - upgrade script
 
-* [[upgrade/common3]]
+* [[https://github.com/aragorn/grails-exploration/master/upgrade/common3]]
