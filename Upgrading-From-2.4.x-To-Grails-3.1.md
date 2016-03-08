@@ -95,6 +95,9 @@ startup failed:
 
 `class org.codehaus.groovy.grails.web.servlet.HttpHeaders` -> `grails.web.http.HttpHeaders`
 
+https://github.com/aragorn/grails-exploration/blob/master/upgrade/grails_package.sed
+
+빌드를 반복 시도하며 패키지 이름을 모두 맞추어 보니, 패키지 경로의 위치가 바뀐 유형이 꽤 복잡하다. grails_package.sed 파일을 잘 참고하거나, 그대로 사용하여 패키지 이름을 바꾸는 것이 필요할 것으로 보인다.
 
 ### grails.plugins.rest.client.ErrorResponse
 
