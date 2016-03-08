@@ -73,8 +73,9 @@ startup failed:
    import org.springframework.security.core.context.SecurityContextHolder
 ```
 
-http://grails-plugins.github.io/grails-spring-security-core/v3/index.html#installation
-build.gradle 에서 아래와 같이 플러그인 설정을 추가한다. build.gradle 에서는 플러그인 이름 뿐만 아니라 버전까지도 명시해야 한다.
+참고 - http://grails-plugins.github.io/grails-spring-security-core/v3/index.html#installation
+
+https://github.com/aragorn/grails-exploration/blob/master/common3/build.gradle 에서 아래와 같이 플러그인 설정을 추가한다. build.gradle 에서는 플러그인 이름 뿐만 아니라 버전까지도 명시해야 한다.
 ```
 dependencies {
    ...
