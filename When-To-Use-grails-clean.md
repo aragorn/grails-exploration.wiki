@@ -27,20 +27,20 @@ Grails 의 Auto Reloading 기능을 사용하는데 있어 몇가지 주의할 �
 
 ### 작동하지 않는 경우
 
-* Domain 디렉토리 내에 위치한 non-domain class 를 수정하는 경우
+* Domain 디렉토리 내에 위치한 non-domain class 를 수정하는 경우  
   Domain 모델이 아닌 class 를 Domain 디렉토리 내에 두는 경우가 있다. code 값을 가진 database table 의 column 을 다루기 위해 enum class 를 사용하는 경우가 있는데, 이 enum class 를 Domain 디렉토리 내에 두는 경우, grails 가 auto-reloading 을 시도하는 도중 Domain 모델이 아니어서 못 하겠다며 경고한다.
-* Spring Security Filter 와 같이 Grails Artefact 가 아닌 class 를 수정하는 경우
+* Spring Security Filter 와 같이 Grails Artefact 가 아닌 class 를 수정하는 경우  
   Controller, Service, Domain, taglib 과 같은 것이 grails artefact 이다. 쉽게 말해, grails-app 아래에 있는 것들이다.
 * grails-app/conf/ 아래 설정파일을 수정하는 경우
 
 ### 늪에 빠지는 경우
 
-* Domain 모델을 수정하는 경우
+* Domain 모델을 수정하는 경우  
   도메인 모델 수정에서 문제가 발생하는 골치아픈 경우는 relation 설정이 오작동하는 것으로 보이는 경우이다. .save() 가 정상 작동해야 할 것 같은데 에러가 발생하거나, 작동하지 않아야 할 .save() 가 성공하는 것처럼 보이곤 한다.
 * git branch 를 이동하는 경우  
   이 경우가 보통 흔하게 발생하는 문제이다. Grails 애플리케이션이 실행 도중인 상태에서 git branch 를 이동하는 경우, 존재하던 클래스가 사라지거나 추가, 변경되는 일이 많다. 이 경우 auto reloading 이 작동되는 것처럼 보이지만 대부분 오작동한다.  
   현재 작업 중인 git branch 를 변경하지 않고, 수정사항을 commit, push, pull 만 하는 것이 좋다. 다른 branch 로 병합하는 것은 별도의 위치에 git clone 하여 merge 작업을 관리하는 것이 좋다. 대신 branch merge 과정에서 conflict 가 발생하는 경우, 어쩔 수 없이 애플리케이션을 종료하고, merge conflict 를 해결해야 할 것이다.
-* BuildConfig.groovy 를 변경하는 경우
+* BuildConfig.groovy 를 변경하는 경우  
   plugin, maven artefact 를 추가하거나 변경하는 경우, 골치아픈 문제가 발생하곤 한다. 분명히 사라진 클래스를 찾는다거나, 사용하지 않도록 설정한 플러그인을 찾는 경우가 발생한다. 이 경우는 애플리케이션을 종료한 상태에서 수정하여도, 문제가 발생하곤 한다.
 
 이러한 늪에 빠지지 않으려면, 애플리케이션을 종료한 상태에서, 위에 해당하는 수정을 진행하고 저장하여야 한다. 애플리케이션이 종료된 상태에서 수정하는 경우, 애플리케이션을 실행할 때 정상 작동하게 된다.
