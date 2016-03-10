@@ -7,7 +7,7 @@
 기존 Grails 2.4.x 프로젝트에서 Grails 3.1 버전으로 업그레이드하기 위해 크게 다음과 같은 방식으로 진행한다.
 
 * 비어 있는 plugin, app 모듈을 추가한다.
-* Gradle 기반의 Grails 3.1 빌드에 맞추어 settings.gradle 을 추가한다.
+* Gradle 기반의 Grails 3.1 빌드에 맞추어 [settings.gradle](https://github.com/aragorn/grails-exploration/blob/master/common3/build.gradle) 을 추가한다.
   * IntelliJ 에서 프로젝트를 import 할 때, settings.gradle 을 가리키는 것으로 Grails 3 프로젝트를 구성할 수 있다.
 * 기존 모듈의 소스코드를 새 모듈의 적절한 위치에 복사하는 bash script 를 작성한다.
   * 기존 소스코드에서 grails package import 를 일괄 수정한다.
