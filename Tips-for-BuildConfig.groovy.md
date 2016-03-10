@@ -31,5 +31,4 @@ Grails 3.x 에서는 artefact 의 version 을 명시해야 한다.
 
 maven group id 를 명시하지 않고 의존성을 설정한 경우, 이 artefact 의 출처가 어디인지 직관적으로 파악되지 않는다. 평소에 익숙하게 다루던 artefact 가 아닌 경우, 출처를 파악하지 못하고 헤매기 십상이다. org.grails.plugins, org.grails 의 group id 를 갖는 프로젝트는 Grails Framework, Grails User Community 에서 제공하는 것이지만, 그 외의 group id 는 모두 maven central 을 통해 배포되는 것으로 보면 될 것 같다.
 
-BuildConfig.groovy 에서는 gradle 의존성 설정을 `dependencies { .. }`, `plugins { .. }` 어느 쪽이든 지정할 수 있는 것으로 보인다. 그러나, 미묘한 차이가 있어서, dependencies 의 설정에는 `group:artefact:extension:version` 방식으로 extension 을 지정할 수 있지만, plugins 에서는 extension 을 지정하는 경우, 에러가 발생한다. Grails 2.4 의 plugin 들은 모두 extension 이 zip 이다. 만일 확장자가 jar 인 maven project 를 plugins 에서 의존설정하는 경우, 해당 project 를 제대로 찾지 못해 pom.xml 은 가져왔지만 .zip 파일을 가져오지 못하겠다는 에러가 발생한다.
-
+BuildConfig.groovy 에서는 gradle 의존성 설정을 `dependencies { .. }`, `plugins { .. }` 어느 쪽이든 지정할 수 있는 것으로 보인다. 그러나, 미묘한 차이가 있어서, dependencies 의 설정에는 `group:artefact:extension:version` 방식으로 extension 을 지정할 수 있지만, plugins 에서는 extension 을 지정하는 경우, 에러가 발생한다. Grails 2.4 의 plugin 들은 모두 extension 이 zip 이다. 만일 확장자가 jar 인 maven project 를 plugins 에서 의존설정하는 경우, 해당 project 를 제대로 찾지 못해 pom.xml 은 가져왔지만 .zip 파일을 가져오지 못하겠다는 에러가 발생한다. maven project 는 `dependencies { .. }` 에 의존성 설정을 넣는 것이 올바른 사용법인 것으로 보인다.
