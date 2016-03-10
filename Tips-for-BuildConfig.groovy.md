@@ -22,7 +22,7 @@ Grails 3.x 에서는 /grails/core url 을 사용하며, repositories 설정에�
 
 * https://repo.grails.org/grails/plugins/org/grails/plugins/rest-client-builder/ for Grails 2
 * https://repo.grails.org/grails/core/org/grails/plugins/rest-client-builder/ for Grails 3
-  * 이 경로에는 실제 플러그인이 없다. [[the core Grails Data Library 에 포함되어|https://grails.org/plugins/rest-client-builder/]] 아래 경로에서 찾을 수 있다.
+  * 이 경로에는 실제 플러그인이 없다. [the core Grails Data Library 에 포함되어](https://grails.org/plugins/rest-client-builder/) 아래 경로에서 찾을 수 있다.
   * https://repo.grails.org/grails/core/org/grails/grails-datastore-rest-client/
 
 Grails 3.x 에서는 artefact 의 version 을 명시해야 한다.
