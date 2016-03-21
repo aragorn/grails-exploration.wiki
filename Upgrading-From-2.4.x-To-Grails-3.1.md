@@ -1,3 +1,5 @@
+작성: [KIM, Jung-gyum](https://github.com/aragorn), 2016년 3월
+
 ## 참고자료
 * http://grails.github.io/grails-doc/3.1.x/
 * http://grails.github.io/grails-doc/3.1.x/guide/upgrading.html
