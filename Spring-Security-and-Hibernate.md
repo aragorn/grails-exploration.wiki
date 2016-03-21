@@ -1,4 +1,4 @@
-작성: 2016년 2월
+작성: 2016년 3월
 
 * http://forum.spring.io/forum/spring-projects/security/97144-spring-security-hibernate-error-please-help
   * https://docs.spring.io/spring/docs/3.0.5.RELEASE/javadoc-api/org/springframework/orm/hibernate3/support/OpenSessionInViewFilter.html
