@@ -8,7 +8,7 @@ DTO를 사용하는 것은 MyBatis 와 같은 SQL Mapper 기반의 프로그래�
 
 * Hibernate, GORM 에서 아름답게 구현하여 제공하는 Lazy Loading, Joined Fetch 를 실질적으로 사용할 수 없게 만들어 버린다.
 * Lazy loading 이 적용된 도메인 모델에 공용 DTO를 사용하는 것은 [N+1 Selects Problem](http://stackoverflow.com/questions/97197/what-is-the-n1-selects-issue) 을 만들어내는 주원인이다.
-  * `Domain.get(id)`, `Domain.findAll...()` 을 이용해 상위 Domain 개체를 가져오는 경우, DTO 변환 과정에서 연결된 하위 Domain 개체들에 대해 반복적인 조회 SQL이 실행되고, 이것이 [N+1 Selects Problem](http://stackoverflow.com/questions/97197/what-is-the-n1-selects-issue) 이다. GORM 의 `findBy...()` 메쏘드, 즉 [Dynamic Finder](https://grails.github.io/grails-doc/latest/guide/GORM.html#finders)는 하위 Domain 개체들을 JOIN하여 가져오는 기능을 갖고 있지 않다.
+  * `Domain.get(id)`, `Domain.findAllBy...()` 을 이용해 상위 Domain 개체를 가져오는 경우, DTO 변환 과정에서 연결된 하위 Domain 개체들에 대해 반복적인 조회 SQL이 실행되고, 이것이 [N+1 Selects Problem](http://stackoverflow.com/questions/97197/what-is-the-n1-selects-issue) 이다. GORM 의 `findAllBy...()` 메쏘드, 즉 [Dynamic Finder](https://grails.github.io/grails-doc/latest/guide/GORM.html#finders)는 하위 Domain 개체들을 JOIN하여 가져오는 기능을 갖고 있지 않다.
   * 공용 DTO를 사용하게 되면, 결국 여러 경우에 필요로 하는 모든 연결된 도메인, 속성들을 한번에 담게 되며, 관심있는 Domain 모델들만 선별하여 가져올 수 없게 된다.
   * 공용 DTO가 아닌 개별 DTO를 사용하는 것은 개별 JSON Marshaller 를 사용하는 것에 비해 장점이 없다.
 * Domain 모델의 비즈니스 로직을 DTO에 한번 더 구현하게 만들고, 이러한 과정이 반복되면 비즈니스 로직을 담은 Service 클래스도 한번 더 중복으로 구현하게 된다.
