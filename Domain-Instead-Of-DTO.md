@@ -1,4 +1,4 @@
-Hibernate 또는 GORM 기반의 프로그래밍을 할 때, [[DTO]](http://martinfowler.com/eaaCatalog/dataTransferObject.html)를 사용하는 디자인 패턴은 장점이 별로 없다.
+Hibernate 또는 GORM 기반의 프로그래밍을 할 때, [DTO](http://martinfowler.com/eaaCatalog/dataTransferObject.html)를 사용하는 디자인 패턴은 장점이 별로 없다.
 
 도메인 개체를 View Model로 사용하거나, JSON 이나 XML 로 변환하거나, 또다른 개체에 메쏘드 호출을 하며 파라미터로 사용하게 되는데, 이때 도메인 개체를 DTO 로 전환하여 사용하는 디자인 패턴을 사용하는 것은 잘못된 디자인이라고 본다. 조금 더 구체적으로 한정한다면, 공용 DTO 를 만들어 여러 경우에 사용하는 것은 잘못된 디자인이다.
 
