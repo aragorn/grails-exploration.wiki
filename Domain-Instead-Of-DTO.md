@@ -5,7 +5,7 @@ Hibernate 또는 GORM 기반의 프로그래밍을 할 때, [[DTO]](http://marti
 DTO를 사용하는 것은 MyBatis 와 같은 SQL Mapper 기반의 프로그래밍을 할 때, 사용하였던 디자인 패턴을 ORM 에 적용한 것인데, 장점은 없고 심각한 결함들을 가져온다. 심각한 결함을 간단히 나열하면 다음과 같다.
 
 * Hibernate, GORM 에서 아름답게 구현하여 제공하는 Lazy Loading, Joined Fetch 를 실질적으로 사용할 수 없게 만들어 버린다.
-* 공용 DTO를 사용하는 것은 [[N+1 Selects Problem]](http://stackoverflow.com/questions/97197/what-is-the-n1-selects-issue) 을 만들어내는 주원인이 된다.
+* 공용 DTO를 사용하는 것은 [N+1 Selects Problem](http://stackoverflow.com/questions/97197/what-is-the-n1-selects-issue) 을 만들어내는 주원인이 된다.
 * 도메인 모델의 비즈니스 로직을 DTO에 한번 더 구현하게 만들고, 이러한 과정이 반복되면 비즈니스 로직을 담은 Service 클래스도 한번 더 중복으로 구현하게 된다.
 
 Hibernate 또는 GORM 기반의 프로그래밍을 할 때에는, View Model 을 비롯해 대부분의 경우, Domain 모델 개체를 직접 사용하는 것이 적절하다. 이러한 사례들에 대해 더 구체적으로 살펴본다.
