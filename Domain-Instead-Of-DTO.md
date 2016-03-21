@@ -25,7 +25,7 @@ Hibernate 또는 GORM 기반의 프로그래밍을 할 때에는, View Model 을
   * 특정 Domain 모델에 접근할 때, 관심이 없는 다른 연결된 Domain 을 가져오지 않도록 만들기 위해, Lazy Loading 방식으로 연결한다.
   * 한번에 가져오고자 하는 연결된 모델들은 `FetchMode.JOIN`으로 자유롭게 지정할 수 있다.
 * 공용 DTO를 이용해 JSON, XML 로 변환하지 않고, 각 경우에 필요한 JSON, XML Marshaller 를 명시적으로 정의한다.
-  * 명시적으로 정의된 Marshaller 는 하나의 경우의 하나씩 만들어지기 때문에, 다른 경우에 의존적으로 작동하지 않고, 해당 기능만을 위해 자유롭게 재정의할 수 있다.
+  * 명시적으로 정의된 Marshaller 는 하나의 경우의 하나씩 만들어지기 때문에, 다른 경우에 의존적으로 작동하지 않고, 해당 기능만을 위해 자유롭게 재정의할 수 있다. 예를 들어, JSON 의 필드이름을 변경할 때, 공용 DTO를 사용하는 경우에는 추가는 할 수 있어도, 변경하거나 삭제하는 경우 다른 사용 경우를 모두 한번에 수정해야 한다. 외부 시스템과 연계된 경우에는 일괄적인 수정이 실질적으로 불가능해진다.
   * Grails 의 경우, `JSON.createNamedConfig('config_name')`, `JSON.use('config_name')`로 Marshaller 설정에 이름을 붙여 사용할 수 있다. `'config_name'`을 view file 의 이름과 유사하게 구분하면, 직관적으로 Marshaller 를 관리하기 쉽다.
 
 이러한 사례들에 대해 더 구체적으로 살펴본다.
