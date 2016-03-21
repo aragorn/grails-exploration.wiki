@@ -8,6 +8,7 @@ DTO를 사용하는 것은 MyBatis 와 같은 SQL Mapper 기반의 프로그래�
 
 * Hibernate, GORM 에서 아름답게 구현하여 제공하는 Lazy Loading, Joined Fetch 를 실질적으로 사용할 수 없게 만들어 버린다.
 * Lazy loading 이 적용된 도메인 모델에 공용 DTO를 사용하는 것은 [N+1 Selects Problem](http://stackoverflow.com/questions/97197/what-is-the-n1-selects-issue) 을 만들어내는 주원인이다.
+  * `Domain.get(id)`, `Domain.findAll...()` 을 이용해 상위 Domain 개체를 가져오는 경우, DTO 변환 과정에서 연결된 하위 Domain 개체들에 대해 반복적인 조회 SQL이 실행되고, 이것이 [N+1 Selects Problem](http://stackoverflow.com/questions/97197/what-is-the-n1-selects-issue) 이다.
   * 공용 DTO를 사용하게 되면, 결국 여러 경우에 필요로 하는 모든 연결된 도메인, 속성들을 한번에 담게 되며, 관심있는 Domain 모델들만 선별하여 가져올 수 없게 된다.
   * 공용 DTO가 아닌 개별 DTO를 사용하는 것은 개별 JSON Marshaller 를 사용하는 것에 비해 장점이 없다.
 * Domain 모델의 비즈니스 로직을 DTO에 한번 더 구현하게 만들고, 이러한 과정이 반복되면 비즈니스 로직을 담은 Service 클래스도 한번 더 중복으로 구현하게 된다.
@@ -89,4 +90,3 @@ GORM의 [criteria.listDistinct()](https://grails.github.io/grails-doc/latest/ref
 ### Open Session In View 패턴에서 방어적 프로그래밍
 
 OSIV 패턴을 사용할 때, View 내부에서 도메인 모델을 변경하여 의도하지 않은 데이터수정이 발생하는 것을 방지하는 것을 고려할 수 있다. View Template 내부의 코드를 개발자가 직접 코딩하여 문제가 발생하지 않도록 코드를 관리하는 것이 일차적인 해결책이 될 것이다. 그러나 더 방어적인 안전장치를 두겠다면, DTO 를 사용하지 않고, 도메인 개체를 View Model 를 사용하면서, 다음과 같이 접근할 수 있다.
-
