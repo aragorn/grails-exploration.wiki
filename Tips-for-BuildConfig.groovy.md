@@ -1,3 +1,5 @@
+작성: [KIM, Jung-gyum](https://github.com/aragorn), 2016년 3월
+
 [Grails 3.1 의 build.gradle](https://github.com/aragorn/grails-exploration/blob/master/common3/build.gradle) 을 구성하기 위해 여러 실험과 시도를 한 후, 다시 [Grails 2.4 의 BuildConfig.groovy](https://github.com/aragorn/grails-exploration/blob/master/common/grails-app/conf/BuildConfig.groovy) 을 재구성을 한 경험으로 몇가지 팁을 적어 본다.
 
 Grails 2.4.x 의 빌드 시스템은 내부에서 gradle, maven 을 활용하고 있다. 그러나 설정파일의 이름을 BuildConfig.groovy 라고 grails 만의 설정파일로 사용하고 있고, 내부 작동을 감추고 있어서 빌드 과정을 직관적으로 파악하고 gradle 이나 maven 기본 빌드 체계와 비교하기가 좀 어렵다.
