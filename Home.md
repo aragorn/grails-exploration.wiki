@@ -5,5 +5,5 @@ Welcome to the grails-exploration wiki!
 * [[Spring Security and Hibernate]]
 * [[Tips for BuildConfig.groovy]]
 * [[When To Use grails clean]]
-* [[DTO Is Considered Harmful]]
+* [[Domain Instead Of DTO]]
 
