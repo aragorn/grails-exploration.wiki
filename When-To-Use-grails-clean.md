@@ -1,3 +1,5 @@
+작성: [KIM, Jung-gyum](https://github.com/aragorn), 2016년 3월
+
 처음 Grails 를 다루는 분들을 위한 작지만 중요한 팁이다.
 
 Grails 를 처음 쓰게 되면, Spring MVC 기반 프로젝트와 달리 몇가지 특징들이 있다.
