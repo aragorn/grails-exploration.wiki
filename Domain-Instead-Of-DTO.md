@@ -1,20 +1,88 @@
+작성 중: [KIM, Jung-gyum](https://github.com/aragorn), 2016년 3월
+
 Hibernate 또는 GORM 기반의 프로그래밍을 할 때, [DTO](http://martinfowler.com/eaaCatalog/dataTransferObject.html)를 사용하는 디자인 패턴은 장점이 별로 없다.
 
-도메인 개체를 View Model로 사용하거나, JSON 이나 XML 로 변환하거나, 또다른 개체에 메쏘드 호출을 하며 파라미터로 사용하게 되는데, 이때 도메인 개체를 DTO 로 전환하여 사용하는 디자인 패턴을 사용하는 것은 잘못된 디자인이라고 본다. 조금 더 구체적으로 한정한다면, 공용 DTO 를 만들어 여러 경우에 사용하는 것은 잘못된 디자인이다.
+Domain 개체를 View Model로 사용하거나, JSON 이나 XML 로 변환하거나, 또다른 개체에 메쏘드 호출을 하며 파라미터로 사용하게 되는데, 이때 도메인 개체를 DTO 로 전환하여 사용하는 디자인 패턴을 사용하는 것은 잘못된 디자인이라고 본다. 조금 더 구체적으로 한정한다면, 공용 DTO 를 만들어 여러 경우에 사용하는 것은 잘못된 디자인이다.
 
 DTO를 사용하는 것은 MyBatis 와 같은 SQL Mapper 기반의 프로그래밍을 할 때, 사용하였던 디자인 패턴을 ORM 에 적용한 것인데, 장점은 없고 심각한 결함들을 가져온다. 심각한 결함을 간단히 나열하면 다음과 같다.
 
 * Hibernate, GORM 에서 아름답게 구현하여 제공하는 Lazy Loading, Joined Fetch 를 실질적으로 사용할 수 없게 만들어 버린다.
 * Lazy loading 이 적용된 도메인 모델에 공용 DTO를 사용하는 것은 [N+1 Selects Problem](http://stackoverflow.com/questions/97197/what-is-the-n1-selects-issue) 을 만들어내는 주원인이다.
-* 도메인 모델의 비즈니스 로직을 DTO에 한번 더 구현하게 만들고, 이러한 과정이 반복되면 비즈니스 로직을 담은 Service 클래스도 한번 더 중복으로 구현하게 된다.
-  * 도메인 모델에 구현될 메쏘드를 DTO 나 서비스 클래스에 구현할 수 밖에 강제되는 잘못된 상황이 종종 발생한다. 역으로, 서비스 클래스에 구현하는 것이 적절한 기능을 도메인 모델 내부에 적용하게 되는 잘못된 상황도 발생한다.
+* Domain 모델의 비즈니스 로직을 DTO에 한번 더 구현하게 만들고, 이러한 과정이 반복되면 비즈니스 로직을 담은 Service 클래스도 한번 더 중복으로 구현하게 된다.
+  * Domain 모델에 구현될 메쏘드를 DTO 나 서비스 클래스에 구현할 수 밖에 강제되는 잘못된 상황이 종종 발생한다. 역으로, 서비스 클래스에 구현하는 것이 적절한 기능을 도메인 모델 내부에 적용하게 되는 잘못된 상황도 발생한다.
 
-Hibernate 또는 GORM 기반의 프로그래밍을 할 때에는, View Model 을 비롯해 대부분의 경우, Domain 모델 개체를 직접 사용하는 것이 적절하다. 이러한 사례들에 대해 더 구체적으로 살펴본다.
+Hibernate 또는 GORM 기반의 프로그래밍을 할 때에는, View Model 을 비롯해 대부분의 경우, Domain 모델 개체를 직접 사용하는 것이 적절하다. Domain 모델 개체를 직접 사용하는 경우, DTO 의 기능들은 다음과 같이 대체된다.
+
+* 조회를 위해 Domain 모델을 가져오는 경우, Criteria 쿼리 또는 HQL 을 사용하여 `FetchMode.JOIN` 을 적용한다.
+  * `FetchMode.JOIN`은 Eager Loading가 비슷하게 작동하기는 하나, 실제 SQL이 추가적으로 실행되지 않고, 여러 DB 테이블을 한번에 INNER JOIN 또는 OUTER JOIN 으로 묶는 쿼리가 실행된다. 즉, 잘 만드는 경우, 한번의 조회에 하나의 SQL이 실행된다.
+  * 한번에 묶여서 가져온 값들은 View Model 에서 해당 값에 접근할 때, Lazy Loading 에 의해 추가적인 SQL이 실행되지 않으며, 이미 Hibernate 세션 영역에 로딩된 개체가 바로 연결되어 있고, 이 개체에 접근하게 된다.
+* Domain 모델을 가져온 이후, 추가적으로 실행해야 하는 API 조회가 있는 경우, 조회된 값을 Domain 모델 내 `transients` 속성에 일시 저장하는 방법을 적용한다.
+  * 예를 들어, DB에 저장된 user_id 만으로 내부 API 를 조회하여 '이용자 별명' 문자열을 추가로 가져와야 하는 경우, DTO 를 사용하지 않더라도, Domain 개체 내에 `String nickname` 이라는 속성을 추가한 후, `static transients ['ㅜnickname',...]` 과 같이 일시적으로 사용되는 속성이라고 명시하면 된다.
+* Domain 모델의 Relation 을 정의할 때, 가능하면 모두 Lazy Loading 을 적용하도록 구성한다.
+  * 특정 Domain 모델에 접근할 때, 관심이 없는 다른 연결된 Domain 을 가져오지 않도록 만들기 위해, Lazy Loading 방식으로 연결한다.
+  * 한번에 가져오고자 하는 연결된 모델들은 `FetchMode.JOIN`으로 자유롭게 지정할 수 있다.
+* 공용 DTO를 이용해 JSON, XML 로 변환하지 않고, 각 경우에 필요한 JSON, XML Marshaller 를 명시적으로 정의한다.
+  * 명시적으로 정의된 Marshaller 는 하나의 경우의 하나씩 만들어지기 때문에, 다른 경우에 의존적으로 작동하지 않고, 해당 기능만을 위해 자유롭게 재정의할 수 있다.
+  * Grails 의 경우, `JSON.createNamedConfig('config_name')`, `JSON.use('config_name')`로 Marshaller 설정에 이름을 붙여 사용할 수 있다. `'config_name'`을 view file 의 이름과 유사하게 구분하면, 직관적으로 Marshaller 를 관리하기 쉽다.
+
+이러한 사례들에 대해 더 구체적으로 살펴본다.
 
 ### 데이터를 조회하는 경우
 
+Controller의 action 파라미터로 넘겨 받은 데이터 id를 이용해 도메인 개체를 가져온 후, 이 도메인 개체를 View Model 로 넘긴다. 도메인 개체를 가져올 때, view 내에서 출력하려는 연결된 도메인 개체를 JOIN 하여 가져온다.
 
-###
+```groovy
+class OrderController {
+	def completed() {
+		ViewType viewType = ViewType.of(request)
+		Channel channel = Channel.of(params['channel'] as Long, viewType)
+		Long id = params['id'] as Long
+
+		Payment payment = frontOrderService.findPaymentUsingJoin(id)
+
+		if (payment.status in [BillingPaySuccess]) {
+			String layout = (channel.id == 3L ? 'main.farmer' : 'main.v2.header')
+			render(view: "/order/completed", layout: layout, model: [
+					channel: channel, viewType: viewType,
+					title  : '주문완료',
+					payment: payment,
+			])
+		} else if (payment.status in [BillingPayCreateSuccess]) {
+			forward(action: 'waiting', params: params)
+		} else {
+			throw new ChannelOrderException("주문시 오류가 발생하였습니다.")
+		}
+	}
+}
+```
+
+### FetchMode.JOIN 으로 도메인 모델 가져오기
+
+도메인 개체를 가져올 때, GORM Criteria Query 또는 HQL Query 를 이용해 도메인 개체들을 하나의 SQL 로 가져온다. 아래와 같이 `FetchMode.JOIN`을 적용하면, Hibernate는 연결된 도메인 개체의 DB 테이블에 대해 INNER JOIN 또는 OUTER JOIN 을 적용하여 하나의 SQL 에서 해당 값들을 모두 가져온다.
+
+`FetchMode.JOIN`을 적용하면, criteria.list() 는 SQL ResultSet 의 각 row 에 해당하는 도메인 개체를 넘겨주게 되고, SQL JOIN 에 따라 여러 row 에 반복적으로 동일한 도메인 개체가 나타날 수 있다. 이렇게 도메인 개체가 반복되는 경우, 중복되는 도메인 개체를 하나로 묶어서 결과를 만들어 내는 기능이 `criteria.listDistict()` 이다.
+ 
+GORM의 [criteria.listDistinct()](https://grails.github.io/grails-doc/latest/ref/Domain%20Classes/createCriteria.html)를 사용하면, 아래의 예제 코드의 경우, Payment 개체가 중복 없이 리스트에 담겨 넘어오게 되며, JOIN 된 여러 개체들은 Payment 의 속성에서 collection 에 담겨 넘어온다.
+
+```groovy
+	List<Payment> findPaymentsUsingJoin(List<Long> ids) {
+		BuildableCriteria criteria = Payment.createCriteria()
+		List<Payment> list = criteria.listDistinct() {
+			'in'('id', ids)
+			fetchMode('orders', FetchMode.JOIN)
+			fetchMode('orders.orderItem', FetchMode.JOIN)
+			fetchMode('orders.orderItemOption', FetchMode.JOIN)
+			fetchMode('orders.shipping', FetchMode.JOIN)
+			fetchMode('orders.shipping.userShippingAddress', FetchMode.JOIN)
+			fetchMode('orders.refund', FetchMode.JOIN)
+			fetchMode('refund', FetchMode.JOIN)
+
+			order("id", "desc")
+		} as List<Payment>
+		logger.debug("done criteria.listDistinct(): size=${list.size()}")
+		return list
+	}
+```
 
 ### Open Session In View 패턴에서 방어적 프로그래밍
 
