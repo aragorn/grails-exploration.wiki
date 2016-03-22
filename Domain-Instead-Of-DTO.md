@@ -92,8 +92,15 @@ class OrderController {
 
 ### Domain 에 `transients` 속성 사용하기
 
+`작성 중`
+
 ### JSON Marshaller 의 Named Config
+
+`작성 중`
 
 ### Open Session In View 패턴에서 방어적 프로그래밍
 
 OSIV 패턴을 사용할 때, View 내부에서 도메인 모델을 변경하여 의도하지 않은 데이터수정이 발생하는 것을 방지하는 것을 고려할 수 있다. View Template 내부의 코드를 개발자가 직접 코딩하여 문제가 발생하지 않도록 코드를 관리하는 것이 일차적인 해결책이 될 것이다. 그러나 더 방어적인 안전장치를 두겠다면, DTO 를 사용하지 않고, 도메인 개체를 View Model 를 사용하면서, 다음과 같이 접근할 수 있다.
+
+`작성 중`
+
