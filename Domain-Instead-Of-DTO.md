@@ -2,11 +2,11 @@
 
 Hibernate 또는 GORM 기반의 프로그래밍을 할 때, [DTO](http://martinfowler.com/eaaCatalog/dataTransferObject.html)를 사용하는 디자인 패턴은 장점이 별로 없다.
 
-Domain 개체를 View Model로 사용하거나, JSON 이나 XML 로 변환하거나, 또다른 개체에 메쏘드 호출을 하며 파라미터로 사용하게 되는데, 이때 도메인 개체를 DTO 로 전환하여 사용하는 디자인 패턴을 사용하는 것은 잘못된 디자인이라고 본다. 조금 더 구체적으로 한정한다면, 공용 DTO 를 만들어 여러 경우에 사용하는 것은 잘못된 디자인이다.
+Domain 개체를 View Model로 사용하거나, JSON 이나 XML 로 변환하거나, 또다른 개체에 메쏘드 호출을 하며 파라미터로 사용하게 되는데, 이때 도메인 개체를 DTO 로 전환하여 사용하는 디자인 패턴을 사용하는 것은 좋은 디자인이 아니라고 본다. 조금 더 구체적으로 한정한다면, 공용 DTO 를 만들어 여러 경우에 사용하는 것은 디자인 실수이다.
 
-DTO를 사용하는 것은 MyBatis 와 같은 SQL Mapper 기반의 프로그래밍을 할 때, 사용하였던 디자인 패턴을 ORM 에 적용한 것인데, 장점은 없고 심각한 결함들을 가져온다. 심각한 결함을 간단히 나열하면 다음과 같다.
+DTO를 사용하는 것은 MyBatis 와 같은 SQL Mapper 기반의 프로그래밍을 할 때, 사용하였던 디자인 패턴을 ORM 에 적용한 것인데, ORM 적용할 때의 장점을 없애는 결함을 만들어 낸다. 몇가지 결함을 간단히 나열하면 다음과 같다.
 
-* Hibernate, GORM 에서 아름답게 구현하여 제공하는 Lazy Loading, Joined Fetch 를 실질적으로 사용할 수 없게 만들어 버린다.
+* Hibernate, GORM 에서 아름답게 구현하여 제공하는 Lazy Loading, Joined Fetch 를 실질적으로 사용할 수 없게 만든다.
 * Lazy loading 이 적용된 도메인 모델에 공용 DTO를 사용하는 것은 [N+1 Selects Problem](http://stackoverflow.com/questions/97197/what-is-the-n1-selects-issue) 을 만들어내는 주원인이다.
   * `Domain.get(id)`, `Domain.findAllBy...()` 을 이용해 상위 Domain 개체를 가져오는 경우, DTO 변환 과정에서 연결된 하위 Domain 개체들에 대해 반복적인 조회 SQL이 실행되고, 이것이 [N+1 Selects Problem](http://stackoverflow.com/questions/97197/what-is-the-n1-selects-issue) 이다. GORM 의 `findAllBy...()` 메쏘드, 즉 [Dynamic Finder](https://grails.github.io/grails-doc/latest/guide/GORM.html#finders)는 하위 Domain 개체들을 JOIN하여 가져오는 기능을 갖고 있지 않다.
   * 공용 DTO를 사용하게 되면, 결국 여러 경우에 필요로 하는 모든 연결된 도메인, 속성들을 한번에 담게 되며, 관심있는 Domain 모델들만 선별하여 가져올 수 없게 된다.
