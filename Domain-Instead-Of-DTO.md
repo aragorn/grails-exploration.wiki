@@ -140,7 +140,6 @@ class Payment extends BaseDomain {
 ...
 }
 ```
-`작성 중`
 
 ### JSON Marshaller 의 Named Config
 
