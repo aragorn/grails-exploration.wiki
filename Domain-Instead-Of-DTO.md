@@ -9,11 +9,11 @@ DTO를 사용하는 것은 MyBatis 와 같은 SQL Mapper 기반의 프로그래�
 * Hibernate, GORM 에서 아름답게 구현하여 제공하는 Lazy Loading, Joined Fetch 를 실질적으로 사용할 수 없게 만든다.
 * Lazy loading 이 적용된 도메인 모델에 공용 DTO를 사용하는 것은 [N+1 Selects Problem](http://stackoverflow.com/questions/97197/what-is-the-n1-selects-issue) 을 만들어내는 주원인이다.
   * `Domain.get(id)`, `Domain.findAllBy...()` 을 이용해 상위 Domain 개체를 가져오는 경우, DTO 변환 과정에서 연결된 하위 Domain 개체들에 대해 반복적인 조회 SQL이 실행되고, 이것이 [N+1 Selects Problem](http://stackoverflow.com/questions/97197/what-is-the-n1-selects-issue) 이다. GORM 의 `findAllBy...()` 메쏘드, 즉 [Dynamic Finder](https://grails.github.io/grails-doc/latest/guide/GORM.html#finders)는 하위 Domain 개체들을 JOIN하여 가져오는 기능을 갖고 있지 않다.
-  * 공용 DTO를 사용하게 되면, 결국 여러 경우에 필요로 하는 모든 연결된 도메인, 속성들을 한번에 담게 되며, 관심있는 Domain 모델들만 선별하여 가져올 수 없게 된다.
+  * 공용 DTO를 사용하게 되면, 여러 경우에 필요로 하는 모든 연결된 도메인, 속성들을 한번에 담게 되며, 관심있는 Domain 모델들만 선별하여 가져올 수 없게 된다.
   * 공용 DTO가 아닌 개별 DTO를 사용하는 것은 개별 JSON Marshaller 를 사용하는 것에 비해 장점이 없다.
 * Domain 모델의 비즈니스 로직을 DTO에 한번 더 구현하게 만들고, 이러한 과정이 반복되면 비즈니스 로직을 담은 Service 클래스도 한번 더 중복으로 구현하게 된다.
   * Domain 모델에 구현될 메쏘드를 DTO 나 서비스 클래스에 구현할 수 밖에 강제되는 잘못된 상황이 종종 발생한다. 역으로, 서비스 클래스에 구현하는 것이 적절한 기능을 도메인 모델 내부에 적용하게 되는 잘못된 상황도 발생한다.
-  * 예를 들어, 공용 Service 클래스가 Domain 모델을 DTO로 변환하여 넘겨주는 경우, 추가적인 기능을 덧붙이는 메쏘드를 DTO 에 삽입되는 방식으로 구현하기 쉽다. 또다른 개별 Service 클래스를 만들어, 공용 Service 클래스를 호출한 이후, DTO 를 변형하는 방식으로 구현하게 되기도 한다. 그러나, 이러한 코드들은 결국 Domain 의 메쏘드, Domain 을 직접 파라미터로 사용하는 Service 클래스와 중복 코드가 될 가능성이 높다. 완전히 중복되는 것도 아니면서, 부분적으로 중복되어 거의 유사한 메쏘드가 만들어지는 경우는, 개발자가 실수하게 되고 의도하지 않은 오류를 만들어 내는 지름길이 된다.
+  * 예를 들어, 공용 Service 클래스가 Domain 모델을 DTO로 변환하여 넘겨주는 경우, 추가적인 기능을 덧붙이는 메쏘드를 DTO 에 삽입되는 방식으로 구현하기 쉽다. 또다른 개별 Service 클래스를 만들어, 공용 Service 클래스를 호출한 이후, DTO 를 변형하는 방식으로 구현하게 되기도 한다. 그러나, 이러한 코드들은 결국 Domain 의 메쏘드, Domain 을 직접 파라미터로 사용하는 Service 클래스와 중복 코드가 될 가능성이 높다. 완전히 중복되는 것도 아니면서, 부분적으로 중복되어 거의 유사한 메쏘드가 만들어지는 경우는, 개발자가 실수하기 쉽고, 오류를 만들기 쉽다.
 
 Hibernate 또는 GORM 기반의 프로그래밍을 할 때에는, View Model 을 비롯해 대부분의 경우, Domain 모델 개체를 직접 사용하는 것이 적절하다. Domain 모델 개체를 직접 사용하는 경우, DTO 의 기능들은 다음과 같이 대체된다.
 
@@ -66,7 +66,7 @@ class OrderController {
 
 `FetchMode.JOIN`을 적용하면, criteria.list() 는 SQL ResultSet 의 각 row 에 해당하는 도메인 개체를 넘겨주게 되고, SQL JOIN 에 따라 여러 row 에 반복적으로 동일한 도메인 개체가 나타날 수 있다. 이렇게 도메인 개체가 반복되는 경우, 중복되는 도메인 개체를 하나로 묶어서 결과를 만들어 내는 기능이 `criteria.listDistict()` 이다.
  
-GORM의 [criteria.listDistinct()](https://grails.github.io/grails-doc/latest/ref/Domain%20Classes/createCriteria.html)를 사용하면, 아래의 예제 코드의 경우, Payment 개체가 중복 없이 리스트에 담겨 넘어오게 되며, JOIN 된 여러 개체들은 Payment 의 속성에서 collection 에 담겨 넘어온다.
+아래의 예제 코드의 경우와 같이 GORM의 [criteria.listDistinct()](https://grails.github.io/grails-doc/latest/ref/Domain%20Classes/createCriteria.html)를 사용하면, Payment 개체가 중복 없이 리스트에 담겨 넘어오게 되며, JOIN 된 여러 개체들은 Payment 의 속성에서 collection 에 담겨 넘어온다.
 
 ```groovy
 	List<Payment> findPaymentsUsingJoin(List<Long> ids) {
