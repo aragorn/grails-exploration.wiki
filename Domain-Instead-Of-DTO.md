@@ -92,6 +92,50 @@ class OrderController {
 
 ### Domain 에 `transients` 속성 사용하기
 
+```groovy
+class Order extends BaseDomain {
+...
+	String receiverNickname
+...
+	static transients = [
+		'receiverNickname',
+		...
+	]
+...
+}
+```
+```groovy
+class Payment extends BaseDomain {
+...
+
+	void fetchReceiverNickname() {
+		fetchReceiverNickname(this.orders, icelandPApiService)
+	}
+
+	static void fetchReceiverNickname(Collection<Order> orders, def iceland) {
+		List<Long> talkUserIds = orders*.receiverTalkId
+				.flatten().collect({ it as Long }).unique().asList()
+		def icelandResponse = iceland.getUserIdMapByUserIds(talkUserIds)
+		Map<Integer,User> userIdMap = icelandResponse.userIdMap ?: [:]
+
+		orders*.each({ Order it ->
+			/* Long 을 Integer 로 올바르게 변환하여야 Map에서 항목을 찾을 수 있다. */
+			Integer talkUserId = Integer.valueOf(it.receiverTalkId.intValue())
+			User talkUser = userIdMap[talkUserId]
+
+			// 선물하기 수신자 정보에서 talkUserId 는 필수항목이며, accountId 가 선택적이다.
+			// receiverTalkId 를 기준으로 구매자와 수신자가 동일한지 여부를 판단한다.
+			if ( it.receiverIsBuyer() ) {
+				// isToMe 속성이 잘못 설정된 경우가 가끔 발생한다. 이 경우를 추적하기 위해 문구를 구분한다.
+				it.receiverNickname = it.isToMe ? "나에게" : "나에게."
+			} else {
+				it.receiverNickname = talkUser ? talkUser.nickname : "(알 수 없음)"
+			}
+		})
+	}
+...
+}
+```
 `작성 중`
 
 ### JSON Marshaller 의 Named Config
@@ -103,4 +147,3 @@ class OrderController {
 OSIV 패턴을 사용할 때, View 내부에서 도메인 모델을 변경하여 의도하지 않은 데이터수정이 발생하는 것을 방지하는 것을 고려할 수 있다. View Template 내부의 코드를 개발자가 직접 코딩하여 문제가 발생하지 않도록 코드를 관리하는 것이 일차적인 해결책이 될 것이다. 그러나 더 방어적인 안전장치를 두겠다면, DTO 를 사용하지 않고, 도메인 개체를 View Model 를 사용하면서, 다음과 같이 접근할 수 있다.
 
 `작성 중`
-
