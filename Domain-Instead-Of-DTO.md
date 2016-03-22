@@ -126,8 +126,7 @@ class Payment extends BaseDomain {
 			// 선물하기 수신자 정보에서 talkUserId 는 필수항목이며, accountId 가 선택적이다.
 			// receiverTalkId 를 기준으로 구매자와 수신자가 동일한지 여부를 판단한다.
 			if ( it.receiverIsBuyer() ) {
-				// isToMe 속성이 잘못 설정된 경우가 가끔 발생한다. 이 경우를 추적하기 위해 문구를 구분한다.
-				it.receiverNickname = it.isToMe ? "나에게" : "나에게."
+				it.receiverNickname = "나에게"
 			} else {
 				it.receiverNickname = talkUser ? talkUser.nickname : "(알 수 없음)"
 			}
