@@ -33,7 +33,9 @@ Hibernate 또는 GORM 기반의 프로그래밍을 할 때에는, View Model 을
 
 ### 데이터를 조회하는 경우
 
-Controller의 action 파라미터로 넘겨 받은 데이터 id를 이용해 도메인 개체를 가져온 후, 이 도메인 개체를 View Model 로 넘긴다. 도메인 개체를 가져올 때, view 내에서 출력하려는 연결된 도메인 개체를 JOIN 하여 가져온다.
+Controller의 action 파라미터로 넘겨 받은 데이터 id를 이용해 Domain 개체를 가져온 후, 이 Domain 개체를 View Model 로 넘긴다. Domain 개체를 가져올 때, view 내에서 출력하려는 연결된 Domain 개체를 JOIN 하여 가져온다.
+
+
 
 ```groovy
 class OrderController {
