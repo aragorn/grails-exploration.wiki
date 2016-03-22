@@ -92,6 +92,10 @@ class OrderController {
 
 ### Domain 에 `transients` 속성 사용하기
 
+Order 에 선물받은 수신자의 id 정보만 저장되고, 닉네임을 내부 API로 가져와야 하는 경우를 가정해 본다. 아래 코드와 같이, Payment 에 속한 여러 Order 에 대해, 수신자 id (receiverTalkId) 를 리스트로 만들고, 이 리스트에 대해 API 를 호출할 수 있다. API의 응답 결과를 참조하여 Order 도메인 개체의 transient 속성인 receiverNickname 을 채울 수 있다.
+
+이와 같은 방식으로 `static transients = [ ... ]` 설정을 활용하면, 영속적으로 저장되지 않는 속성을 Domain 개체에 적용할 수 있으며, 이러한 일시적 속성들은 view, JSON Marshaller 등에서 사용할 수 있다.
+
 ```groovy
 class Order extends BaseDomain {
 ...
@@ -104,6 +108,7 @@ class Order extends BaseDomain {
 ...
 }
 ```
+
 ```groovy
 class Payment extends BaseDomain {
 ...
