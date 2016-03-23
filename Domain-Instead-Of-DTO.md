@@ -23,7 +23,7 @@ Hibernate 또는 GORM 기반의 프로그래밍을 할 때에는, View Model 을
 * 조회를 위해 Domain 모델을 가져오는 경우, Criteria 쿼리 또는 HQL 을 사용하여 `FetchMode.JOIN` 을 적용한다.
   * `FetchMode.JOIN`은 Eager Loading가 비슷하게 작동하기는 하나, 실제 SQL이 추가적으로 실행되지 않고, 여러 DB 테이블을 한번에 INNER JOIN 또는 OUTER JOIN 으로 묶는 쿼리가 실행된다. 즉, 잘 만드는 경우, 한번의 조회에 하나의 SQL이 실행된다.
   * 한번에 묶여서 가져온 값들은 View Model 에서 해당 값에 접근할 때, Lazy Loading 에 의해 추가적인 SQL이 실행되지 않으며, 이미 Hibernate 세션 영역에 로딩된 개체가 바로 연결되어 있고, 이 개체에 접근하게 된다.
-* Domain 모델을 가져온 이후, 추가적으로 실행해야 하는 API 조회가 있는 경우, 조회된 값을 Domain 모델 내 `transients` 속성에 일시 저장하는 방법을 적용한다.
+* Domain 모델을 가져온 이후, 추가적으로 실행해야 하는 API 조회가 있는 경우, 조회된 값을 Domain 모델 내 `transients` 속성에 일시 저장하는 방법을 적용한다. 별도의 DTO를 만들어 확장된 일시적 속성을 관리하는 방식을 쓰지 않아도 된다.
   * 예를 들어, DB에 저장된 user_id 만으로 내부 API 를 조회하여 '이용자 별명' 문자열을 추가로 가져와야 하는 경우, DTO 를 사용하지 않더라도, Domain 개체 내에 `String nickname` 이라는 속성을 추가한 후, `static transients ['ㅜnickname',...]` 과 같이 일시적으로 사용되는 속성이라고 명시하면 된다.
 * Domain 모델의 Relation 을 정의할 때, 가능하면 모두 Lazy Loading 을 적용하도록 구성한다.
   * 특정 Domain 모델에 접근할 때, 관심이 없는 다른 연결된 Domain 을 가져오지 않도록 만들기 위해, Lazy Loading 방식으로 연결한다.
