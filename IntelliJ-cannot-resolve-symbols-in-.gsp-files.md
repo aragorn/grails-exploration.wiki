@@ -3,7 +3,7 @@
 IntelliJ 가 .gsp view 파일 내에서 사용한 symbol 을 resolve 하지 못하는 경우가 있다. IntelliJ 가 symbol 을 찾아낼 수 있도록 설정하려면, 다음의 것들을 지켜야 한다.
 
 ```groovy
-    render(view: "/gift/show", model:[payment: dto])
+    render(view: "/theme1/show", model:[payment: dto])
 ```
 
 * view 를 지정할 때, .gsp 확장자를 덧붙이지 않아야 한다. .gsp 확장자를 덧붙이면, view와 controller의 연결을 올바르게 하지 못한다.
