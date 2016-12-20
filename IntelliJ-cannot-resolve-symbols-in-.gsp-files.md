@@ -54,11 +54,10 @@ IntelliJ 가 .gsp view 파일 내에서 사용한 symbol 을 resolve 하지 못�
 						)
 						break
 					case 3L:
-						/* 카카오파머는 클레임 배송비 지불 방식을 '판매자에게 직접 송금'으로만 한정한다.
-						 * http://jira.daumkakao.com/browse/BUY-1633?filter=26962
+						/* THEME3 는 클레임 배송비 지불 방식을 '판매자에게 직접 송금'으로만 한정한다.
 						 */
 						claimForm.claimShippingFeeMethods = [ClaimShippingFeeMethod.DirectAmount]
-						String layout = 'main.farmer'
+						String layout = 'main.theme3'
 						render(view: "/claim/3/form", layout: layout,
 								model: [channel  : channel, viewType: viewType,
 								        title    : "${claimType.label}요청",
@@ -68,7 +67,7 @@ IntelliJ 가 .gsp view 파일 내에서 사용한 symbol 을 resolve 하지 못�
 						)
 						break
 					default:
-						String layout = (channel.id == 3L ? 'main.farmer' : 'main.v2.header')
+						String layout = (channel.id == 3L ? 'main.theme3' : 'main.common')
 						render(view: "/claim/form", layout: layout,
 								model: [channel  : channel, viewType: viewType,
 								        title    : "${claimType.label}요청",
@@ -110,9 +109,9 @@ IntelliJ 가 .gsp view 파일 내에서 사용한 symbol 을 resolve 하지 못�
 		GiveBackResult result = shippingService.validateOrderForReceiverToInputOrUpdate(order, commerceUser)
 		String layout = {
 			switch (channel?.id) {
-				case 1L: return 'main.gift'
-				case 3L: return 'main.farmer'
-				default: return 'main.v2.header'
+				case 1L: return 'main.theme1'
+				case 3L: return 'main.theme2'
+				default: return 'main.common'
 			}
 		}.call()
 		withFormat {
@@ -121,7 +120,7 @@ IntelliJ 가 .gsp view 파일 내에서 사용한 symbol 을 resolve 하지 못�
 					throw new IgnorableFrontException(result.label)
 				}
 
-				boolean isMemberOfBuy = (commerceUser.hasRole(CommerceUserType.BUYER))
+				boolean isMemberOfBuy = (commerceUser.hasRole(CommerceUserType.USER))
 				boolean hasAddressList = shippingService.hasUserAddress(commerceUser?.accountId)
 				Map chainedParams = chainModel?.params ?: [:]
 				switch (channel.id) {
